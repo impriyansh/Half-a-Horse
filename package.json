@@ -1,0 +1,12 @@
+{
+  "name": "half-a-horse",
+  "private": true,
+  "type": "module",
+  "description": "Two friends each draw half an animal without looking, and a tiny AI in the page says what it is.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "check:ui": "node e2e/check-ui.mjs",
+    "start": "npx --yes serve web"
+  }
+}

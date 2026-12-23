@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- One circle, drawn by two people who couldn't see each other's half. -->
+  <path d="M15.5 3a11.5 11.5 0 0 0 0 23z" fill="#161D2E"/>
+  <path d="M16.5 7a11.5 11.5 0 0 1 0 23z" fill="#FF7A1A"/>
+</svg>

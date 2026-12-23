@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Half a horse</title>
+  <meta name="description" content="Draw half an animal. A friend draws the other half without seeing yours. Then a tiny AI has to say what it is.">
+  <meta name="theme-color" content="#F6F3EE">
+  <meta name="color-scheme" content="only light">
+
+  <!-- What chat apps show when somebody sends the link. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Half a horse">
+  <meta property="og:description" content="Your friend drew half an animal. You draw the other half. A tiny AI says what it is.">
+  <meta property="og:url" content="https://impriyansh.github.io/Half-a-Horse/">
+  <meta property="og:image" content="https://impriyansh.github.io/Half-a-Horse/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A horse that two people drew half of each. They both drew the head. A tiny AI says this is a dragon.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="app/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="app/font/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app/style.css">
+  <script type="module" src="app/app.js"></script>
+</head>
+<body>
+
+  <main>
+    <!-- The first thing you see. -->
+    <section id="home">
+      <h1 class="cut"><span>Half a horse</span><span aria-hidden="true">Half a horse</span></h1>
+
+      <figure class="show">
+        <div class="picture" aria-hidden="true">
+          <div class="sheet left"><canvas></canvas></div>
+          <div class="sheet right"><canvas></canvas></div>
+        </div>
+        <figcaption>
+          <span class="small" id="show-meant">Two people drew this. The AI says it’s</span>
+          <strong class="says" id="show-says">&nbsp;</strong>
+        </figcaption>
+      </figure>
+
+      <p>You draw half an animal. A friend draws the other half without seeing yours. Then a tiny AI has to say what it is.</p>
+      <button class="main" id="start">Draw your half</button>
+      <p class="small">No app, no sign-up. No friend around? Use a half that a stranger drew. Your drawing isn’t uploaded anywhere. It travels inside the link you send.</p>
+
+      <footer class="small">
+        <p>The AI learned from doodles that people drew for Google’s <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw!</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The examples above and the strangers’ halves come from there too.</p>
+        <p>Made by <a href="https://www.instagram.com/build.it.with.ai/">@build.it.with.ai</a>. <a href="https://github.com/impriyansh/Half-a-Horse">See the code</a>.</p>
+      </footer>
+    </section>
+
+    <!-- Where you draw. Once you're done, the same paper stays put and the buttons change. -->
+    <section id="draw" hidden>
+      <header>
+        <p class="small" id="draw-note"></p>
+        <h2 id="draw-title" tabindex="-1"></h2>
+        <p id="draw-hint"></p>
+      </header>
+
+      <div class="desk" id="desk">
+        <div class="sheet mine">
+          <canvas id="paper" role="img"></canvas>
+          <i class="mark" id="mark-top"></i>
+          <i class="mark" id="mark-bottom"></i>
+        </div>
+        <div class="sheet theirs"><span class="small" id="theirs-label"></span></div>
+      </div>
+
+      <div class="tools" id="draw-tools">
+        <button id="other-animal">Another animal</button>
+        <button id="other-side">Swap sides</button>
+        <button id="undo">Undo</button>
+        <button id="clear">Clear</button>
+        <button class="main" id="done">Done</button>
+      </div>
+
+      <div class="tools" id="send-tools" hidden>
+        <button class="main" id="send">Send it to a friend</button>
+        <button id="copy">Copy the link</button>
+        <button id="pass">Take turns here</button>
+        <div class="more">
+          <button class="plain" id="stranger">Use a stranger’s half</button>
+          <button class="plain" id="keep-drawing">Keep drawing</button>
+        </div>
+      </div>
+
+      <div class="tools" id="use-tools" hidden>
+        <button class="main" id="use-saved">Use the half I drew</button>
+        <button id="draw-new">Draw a new one</button>
+      </div>
+    </section>
+
+    <!-- Hides your half while the phone goes to your friend. -->
+    <section id="pass-on" class="message" hidden>
+      <h2 tabindex="-1">Now it’s your friend’s turn</h2>
+      <p id="pass-hint"></p>
+      <button class="main" id="pass-ready">I’m the friend</button>
+      <button class="plain" id="pass-back">Not yet, go back</button>
+    </section>
+
+    <!-- The two halves meet, and the AI makes up its mind. -->
+    <section id="reveal" hidden>
+      <div class="picture" id="picture">
+        <div class="sheet left"><canvas></canvas></div>
+        <div class="sheet right"><canvas></canvas></div>
+      </div>
+
+      <div id="waiting">
+        <h2 id="ready-title" tabindex="-1"></h2>
+        <p>Both halves are in. The AI hasn’t seen it yet.</p>
+        <button class="main" id="show-ai">Show it to the AI</button>
+      </div>
+
+      <div id="looking" aria-hidden="true">
+        <p class="small">The AI is looking at it</p>
+        <p class="guess" id="guess"></p>
+      </div>
+
+      <div id="verdict" aria-live="polite">
+        <p class="small">The AI says this is</p>
+        <h2 class="says" id="says" tabindex="-1"></h2>
+        <p id="detail"></p>
+        <p class="label"><b id="made-by"></b><br><span id="made-of"></span></p>
+      </div>
+
+      <div class="tools" id="reveal-tools">
+        <button class="main" id="send-back">Send it back</button>
+        <button id="save">Save it</button>
+        <button id="watch">Watch again</button>
+        <button id="again">Play again</button>
+      </div>
+    </section>
+
+    <!-- When a link got damaged on the way. -->
+    <section id="broken" class="message" hidden>
+      <h2 tabindex="-1">This link lost its end</h2>
+      <p>Some apps cut long links short. Ask your friend to copy the link and send it again.</p>
+      <button class="main" id="start-over">Start one yourself</button>
+    </section>
+  </main>
+
+  <!-- The finished picture, ready to save. -->
+  <dialog id="saved">
+    <img id="saved-picture" alt="">
+    <p id="saved-hint"></p>
+    <div class="tools">
+      <button class="main" id="share-picture">Share or save it</button>
+      <a class="button" id="download" download="half-a-horse.png">Download</a>
+      <button id="close-saved">Close</button>
+    </div>
+  </dialog>
+
+  <!-- For when nothing else can copy the link. -->
+  <dialog id="by-hand">
+    <p>Press and hold the link to copy it.</p>
+    <input id="link" readonly aria-label="Your link">
+    <div class="tools"><button class="main" id="close-by-hand">Close</button></div>
+  </dialog>
+
+  <p id="toast" role="status"></p>
+
+  <noscript><p class="message">This game needs JavaScript. Turn it on and reload the page.</p></noscript>
+</body>
+</html>
