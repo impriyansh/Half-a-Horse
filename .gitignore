@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.DS_Store
+
+# The downloaded doodles. "python train/doodles.py" gets them again.
+/train/doodles
+
+# Screenshots from "npm run check:ui"
+/e2e/screens/
